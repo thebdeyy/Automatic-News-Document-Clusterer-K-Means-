@@ -26,6 +26,8 @@ implemented yet.
 
 ## Prerequisites
 
+### Fedora Linux
+
 - Fedora Linux (developed and verified on Fedora 45)
 - Python 3.15 with `python3-venv` and pip available
 - Git
@@ -44,7 +46,25 @@ python3 --version
 python3 -m pip --version
 ```
 
+### Windows 11
+
+- Windows 11
+- Python 3.15 installed and available on `PATH` (the [python.org](https://www.python.org/downloads/) installer works well; enable **Add python.exe to PATH**)
+- Git for Windows
+- Visual Studio Code with the recommended extensions
+
+Verify the interpreter before starting (PowerShell or Command Prompt):
+
+```powershell
+py -3.15 --version
+py -3.15 -m pip --version
+```
+
+If `py -3.15` is not available, use `python --version` and confirm it reports Python 3.15.
+
 ## Environment Setup
+
+### Fedora Linux (bash/zsh)
 
 Run these commands from the project root:
 
@@ -55,8 +75,7 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-`source .venv/bin/activate` is the activation command for Fedora/Linux
-(bash/zsh). To leave the environment, run `deactivate`.
+`source .venv/bin/activate` activates the virtual environment. To leave it, run `deactivate`.
 
 Confirm the interpreter and CLI tools:
 
@@ -67,6 +86,44 @@ streamlit --version
 pytest --version
 ```
 
+### Windows 11 (PowerShell)
+
+Run these commands from the project root:
+
+```powershell
+py -3.15 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+If PowerShell blocks script activation, allow local scripts for your user account (one-time), then activate again:
+
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+.\.venv\Scripts\Activate.ps1
+```
+
+Confirm the interpreter and CLI tools:
+
+```powershell
+python --version
+python -m pip --version
+streamlit --version
+pytest --version
+```
+
+### Windows 11 (Command Prompt)
+
+```bat
+py -3.15 -m venv .venv
+.\.venv\Scripts\activate.bat
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+To leave the environment on Windows, run `deactivate`.
+
 ## Running the Application
 
 Start the app from the project root with the virtual environment active:
@@ -74,6 +131,8 @@ Start the app from the project root with the virtual environment active:
 ```bash
 streamlit run app.py
 ```
+
+The same command works on Fedora and Windows 11 (PowerShell or Command Prompt) once the `.venv` is activated.
 
 Streamlit prints a local URL (by default <http://localhost:8501>). The sidebar
 provides access to Overview, Documents, Clustering, Visualization, Explore &
@@ -84,6 +143,8 @@ Search, and Evaluation & Export.
 ```bash
 pytest
 ```
+
+The same command works on Fedora and Windows 11 with the virtual environment active.
 
 Tests for document parsing, identifiers, search, and filtering live in
 `tests/test_document_manager.py`. The document manager has no Streamlit
