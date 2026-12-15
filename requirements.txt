@@ -1,0 +1,10 @@
+# DocCluster runtime and test dependencies
+# Verified on Python 3.15.2 (Fedora 45)
+
+streamlit>=1.68,<2.0
+numpy>=2.5,<3.0
+pandas>=3.1,<4.0
+scikit-learn>=1.10,<2.0
+plotly>=7.2,<8.0
+scipy>=1.18,<2.0
+pytest>=9.2,<10.0
