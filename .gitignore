@@ -1,0 +1,48 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+.venv/
+venv/
+ENV/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Testing / tooling caches
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Streamlit secrets and local configuration
+.streamlit/secrets.toml
+
+# Environment variables
+.env
+.env.*
+
+# IDE / editor files
+.vscode/*.log
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Generated exports (keep the directory itself)
+exports/*
+!exports/.gitkeep
+
+# Local scratch data
+data/test/*
+!data/test/.gitkeep
