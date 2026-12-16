@@ -5,9 +5,9 @@ news articles and automatically groups them into topic-based clusters using
 TF-IDF vectorization and the K-Means clustering algorithm.
 
 The project is being built by a three-member university AI team. The current
-stage provides the application shell, navigation, dark theme, and a fully
-functional Documents page. The clustering engine and result pages are not
-implemented yet.
+stage provides the application shell, six-page Streamlit interface, a fully
+functional Documents page, and an optional, clearly labelled design preview.
+The clustering engine and real result calculations are not implemented yet.
 
 ## Technology Stack
 
@@ -159,21 +159,24 @@ document-clusterer/
 │   ├── __init__.py
 │   ├── app_state.py            # Session-state keys and helpers
 │   └── document_manager.py     # Parsing, normalization, search (no Streamlit)
-├── components/
-│   ├── __init__.py
-│   ├── document_table.py       # Summary, table, and detail components
-│   ├── navigation.py           # Page registry
-│   ├── sidebar.py              # Branding and version footer
-│   ├── theme.py                # Dark theme with cyan accents
-│   └── ui.py                   # Page headers, notices, empty states
+├── assets/                     # Local logo, favicon, and Figtree font files
 ├── pages/
 │   ├── 1_Overview.py
-│   ├── 2_Documents.py          # Fully implemented document workspace
-│   ├── 3_Clustering.py         # Placeholder
-│   ├── 4_Visualization.py      # Placeholder
-│   ├── 5_Explore_Search.py     # Placeholder
-│   └── 6_Evaluation_Export.py  # Placeholder
+│   ├── 2_Documents.py          # TXT/CSV/manual import and corpus management
+│   ├── 3_Clustering.py
+│   ├── 4_Visualization.py
+│   ├── 5_Explore_Search.py
+│   └── 6_Evaluation_Export.py
+├── ui/
+│   ├── components.py           # Shared display components
+│   ├── navigation.py           # Six-page navigation shell
+│   ├── documents.py            # Document table and details
+│   ├── charts.py               # Plotly chart builders
+│   ├── preview.py              # Clearly labelled prototype data access
+│   ├── theme.py                # Local font and CSS loading
+│   └── styles/                 # Tokens, layout, components, animations
 ├── data/
+│   ├── sample-preview.json     # Approved prototype records and chart frames
 │   ├── samples/                # Bundled sample documents
 │   └── test/                   # Local scratch test data
 ├── exports/                    # Generated CSV reports (contents ignored by Git)
@@ -198,9 +201,10 @@ document-clusterer/
 Implemented:
 
 - Application shell, sidebar navigation, and six routed pages
-- Dark theme with cyan accents and shared UI components
+- Approved dark design system, local Figtree fonts, and shared UI components
 - Documents page: TXT/CSV upload, manual headline input, normalized document
   records, dataset summary, search, filters, pagination, details, and removal
+- Optional Design preview with fixed, clearly labelled sample results
 - Unit tests for document management
 
 Not started yet:
