@@ -1,0 +1,348 @@
+/* Streamlit internals.
+   ---------------------------------------------------------------------
+   Every selector in this file reaches into Streamlit's own DOM. They are
+   isolated here (rather than scattered through the design CSS) because they
+   are the only pieces that can break on a Streamlit upgrade.
+
+   Pinned and verified against: streamlit 1.68.0
+   (requirements.txt pins the same version).
+
+   If the app is upgraded, re-check this file first. Prefer a public API or a
+   stable class of our own (st-key-... containers) whenever one exists.
+   --------------------------------------------------------------------- */
+
+/* The Streamlit chrome (header bar, deploy button, main menu, footer and the
+   coloured decoration line) is replaced by the app's own top bar. */
+[data-testid="stHeader"] {
+  display: none !important;
+}
+
+[data-testid="stAppDeployButton"],
+[data-testid="stMainMenu"],
+[data-testid="stDecoration"],
+[data-testid="stFooter"] {
+  display: none !important;
+}
+
+/* Sidebar shell and navigation internals: force the desktop panel open at a
+   fixed width, remove both native controls, and disable the resize handle. */
+section[data-testid="stSidebar"] {
+  display: flex !important;
+  visibility: visible !important;
+  width: 232px !important;
+  min-width: 232px !important;
+  max-width: 232px !important;
+  flex: 0 0 232px !important;
+  transform: translateX(0) !important;
+  background: var(--bg);
+  border-right: 1px solid var(--line);
+}
+
+[data-testid="stSidebarCollapseButton"],
+[data-testid="stSidebarCollapsedControl"],
+[data-testid="stSidebarResizeHandle"],
+[data-testid="stSidebarResizer"] {
+  display: none !important;
+}
+
+[data-testid="stSidebarContent"] {
+  padding: var(--s5) var(--s3) var(--s4);
+}
+
+[data-testid="stSidebarHeader"] {
+  min-height: 32px;
+  padding: 0 var(--s3) var(--s4);
+}
+
+[data-testid="stSidebarUserContent"] {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 96px);
+  padding: 0;
+}
+
+[data-testid="stSidebarUserContent"] > [data-testid="stVerticalBlock"] {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--s1);
+}
+
+[class*="st-key-sidebar-foot"] {
+  margin-top: auto;
+}
+
+section[data-testid="stSidebar"] [data-testid="stLogo"],
+section[data-testid="stSidebar"] [data-testid="stLogo"] img {
+  height: 32px;
+  width: auto;
+}
+
+[data-testid="stPageLink"] {
+  margin: 0;
+}
+
+[data-testid="stPageLink-NavLink"] {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  height: 42px;
+  padding: 0 var(--s3);
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--muted);
+  font-size: var(--t-md);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background var(--ease), color var(--ease);
+}
+
+[data-testid="stPageLink-NavLink"] p {
+  color: inherit;
+  font-size: var(--t-md);
+  font-weight: 500;
+}
+
+[data-testid="stPageLink-NavLink"]:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+[data-testid="stPageLink-NavLink"]:hover p {
+  color: var(--text);
+}
+
+[data-testid="stPageLink-NavLink"] [data-testid="stIconMaterial"] {
+  color: inherit;
+  font-size: 18px;
+}
+
+[class*="st-key-nav-active-"] [data-testid="stPageLink-NavLink"] {
+  background: var(--raised);
+  color: var(--text);
+}
+
+[class*="st-key-nav-active-"] [data-testid="stPageLink-NavLink"] p {
+  color: var(--text);
+}
+
+/* The mobile page strip is hidden when the fixed sidebar is available. */
+[class*="st-key-mobile-nav"] {
+  display: none !important;
+}
+
+/* Stack the global search and preview control on narrow screens. */
+@media (max-width: 767px) {
+  [class*="st-key-topbar"] > [data-testid="stHorizontalBlock"] {
+    flex-wrap: wrap;
+    gap: var(--s2);
+  }
+
+  [class*="st-key-topbar"] > [data-testid="stHorizontalBlock"] > [data-testid="column"] {
+    width: 100% !important;
+    flex: 1 1 100% !important;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  section[data-testid="stSidebar"] {
+    display: none !important;
+  }
+
+  [class*="st-key-mobile-nav"] {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    padding-block: var(--s2);
+    border-bottom: 1px solid var(--line);
+  }
+
+  [class*="st-key-mobile-nav"] > [data-testid="stLayoutWrapper"] {
+    flex: 0 0 auto !important;
+    width: max-content !important;
+  }
+
+  [class*="st-key-mobile-nav"] [data-testid="stPageLink-NavLink"] {
+    white-space: nowrap;
+  }
+}
+
+/* Give the custom top bar the full width of the main column. */
+[data-testid="stMainBlockContainer"] {
+  padding-top: 0;
+}
+
+/* Keep the brand row compact within the pinned sidebar. */
+[data-testid="stSidebarHeader"] {
+  min-height: 32px;
+}
+
+/* Native page links: remove Streamlit's own padding so our nav row controls
+   the hit area. */
+[data-testid="stPageLink-NavLink"] {
+  background: transparent;
+  text-decoration: none;
+}
+
+/* Baseweb inputs and selects. These attributes have been stable for several
+   releases, but they are still third-party DOM. */
+[data-baseweb="input"],
+[data-baseweb="textarea"],
+[data-baseweb="select"] > div {
+  border-color: var(--line);
+  background: var(--bg);
+}
+
+[data-baseweb="select"] svg {
+  color: var(--muted);
+}
+
+/* Native uploader layout and copy. Keep its file-list remove controls intact;
+   only the Streamlit-rendered dropzone and file rows are styled here. */
+[data-testid="stFileUploaderDropzone"] {
+  box-sizing: border-box;
+  min-height: 180px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  background: var(--bg);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-md);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+[data-testid="stFileUploaderDropzone"] > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+}
+
+[data-testid="stFileUploaderDropzone"]:is(:hover, :focus-within),
+[data-testid="stFileUploaderDropzone"]:has([data-dragging="true"]) {
+  border-color: var(--accent-text);
+  background: var(--accent-soft);
+}
+
+[data-testid="stFileUploaderDropzoneInstructions"] {
+  color: var(--text-2);
+  text-align: center;
+}
+
+[data-testid="stFileUploaderDropzoneInstructions"] span {
+  color: var(--text);
+  font-weight: 600;
+}
+
+[data-testid="stFileUploaderDropzone"] button {
+  border: 1px solid var(--line-strong);
+  background: var(--raised);
+  color: var(--text);
+  border-radius: var(--r-md);
+  font-family: var(--font);
+  font-size: var(--t-md);
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+[data-testid="stFileUploaderDropzone"] button:hover {
+  background: var(--surface);
+  border-color: var(--accent-text);
+}
+
+[data-testid="stFileUploaderFile"] {
+  margin-top: var(--s2);
+  border-radius: var(--r-sm);
+}
+
+/* Replace only the native dropzone instruction copy. The native uploader,
+   accessible label, browse control and selected-file remove buttons remain. */
+[class*="st-key-txt_uploader"] [data-testid="stWidgetLabel"] p,
+[class*="st-key-csv_uploader"] [data-testid="stWidgetLabel"] p {
+  height: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: 0;
+}
+
+[class*="st-key-txt_uploader"] [data-testid="stFileUploaderDropzoneInstructions"],
+[class*="st-key-csv_uploader"] [data-testid="stFileUploaderDropzoneInstructions"] {
+  font-size: 0;
+}
+
+[class*="st-key-txt_uploader"] [data-testid="stFileUploaderDropzoneInstructions"]::before,
+[class*="st-key-csv_uploader"] [data-testid="stFileUploaderDropzoneInstructions"]::before {
+  display: block;
+  color: var(--text);
+  font-size: var(--t-md);
+  font-weight: 600;
+}
+
+[class*="st-key-txt_uploader"] [data-testid="stFileUploaderDropzoneInstructions"]::after,
+[class*="st-key-csv_uploader"] [data-testid="stFileUploaderDropzoneInstructions"]::after {
+  display: block;
+  margin-top: var(--s1);
+  color: var(--text-2);
+  font-size: var(--t-sm);
+}
+
+[class*="st-key-txt_uploader"] [data-testid="stFileUploaderDropzoneInstructions"]::before {
+  content: "Drop TXT files here";
+}
+
+[class*="st-key-txt_uploader"] [data-testid="stFileUploaderDropzoneInstructions"]::after {
+  content: "or browse, up to 200MB per file";
+}
+
+[class*="st-key-csv_uploader"] [data-testid="stFileUploaderDropzoneInstructions"]::before {
+  content: "Drop CSV files here";
+}
+
+[class*="st-key-csv_uploader"] [data-testid="stFileUploaderDropzoneInstructions"]::after {
+  content: "or browse, up to 200MB per file";
+}
+
+@media (max-width: 767px) {
+  [data-testid="stFileUploaderDropzone"] {
+    min-height: 180px;
+    padding: 24px;
+  }
+}
+
+[data-testid="stAlert"] {
+  align-items: center;
+}
+
+/* Dataframe toolbar (search/download icons) sits on the surface colour. */
+[data-testid="stElementToolbar"] {
+  background: var(--surface);
+}
+
+/* Dialog wrapper uses our surface and border; the backdrop stays dark. */
+[data-testid="stDialog"] div[role="dialog"] {
+  padding: var(--s5);
+}
+
+/* Plotly's mode bar should not float over the panel header. */
+[data-testid="stPlotlyChart"] .modebar {
+  top: 4px !important;
+  right: 4px !important;
+  background: transparent !important;
+}
+
+/* Streamlit renders the running status in the top-right corner; hide the
+   spinner chrome but keep the widget itself available for real work. */
+[data-testid="stStatusWidget"] {
+  background: var(--raised);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  color: var(--text-2);
+}

@@ -1,0 +1,165 @@
+/* App shell: sidebar, top bar, page rhythm, panels and responsive rules. */
+
+[data-testid="stAppViewContainer"] {
+  background: var(--bg);
+}
+
+[data-testid="stMain"] {
+  background: var(--bg);
+}
+
+[data-testid="stMainBlockContainer"] {
+  max-width: 1424px;
+  width: 100%;
+  margin-inline: auto;
+  padding: 0 var(--s6) var(--s7);
+}
+
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"],
+body {
+  background-image: none !important;
+}
+
+[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] {
+  gap: 0;
+}
+
+/* Top bar ------------------------------------------------------------- */
+[class*="st-key-topbar"] {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  padding: var(--s3) 0;
+  margin-bottom: var(--s5);
+}
+
+[class*="st-key-topbar"] [data-testid="stHorizontalBlock"] {
+  align-items: center;
+}
+
+[class*="st-key-topbar"] [data-testid="stForm"] {
+  padding: 0;
+  border: 0;
+  background: none;
+  max-width: 480px;
+}
+
+[class*="st-key-topbar"] [data-baseweb="input"] {
+  background: var(--surface);
+  border-color: transparent;
+}
+
+[class*="st-key-topbar"] [data-baseweb="input"]:hover {
+  border-color: var(--line-strong);
+}
+
+[class*="st-key-topbar"] [data-testid="stForm"] [data-testid="stWidgetLabel"] {
+  display: none;
+}
+
+[class*="st-key-topbar"] [data-testid="stFormSubmitButton"] button {
+  width: 38px;
+  min-width: 38px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0;
+}
+
+[class*="st-key-topbar"] [data-baseweb="input"] {
+  min-height: 40px;
+}
+
+[class*="st-key-topbar"] [data-testid="stFormSubmitButton"] button p {
+  display: none;
+}
+
+/* Page rhythm --------------------------------------------------------- */
+[class*="st-key-page-"] {
+  padding-top: var(--s1);
+}
+
+[class*="st-key-page-"] > [data-testid="stVerticalBlock"] {
+  gap: var(--s5);
+}
+
+/* Panels */
+[class*="st-key-panel"] {
+  background: var(--surface);
+  border-radius: var(--r-lg);
+  padding: var(--s5);
+}
+
+[class*="st-key-panel"] > [data-testid="stVerticalBlock"] {
+  gap: var(--s4);
+}
+
+[class*="st-key-panel-flush"] {
+  padding: var(--s2);
+}
+
+[class*="st-key-panel-clear"] {
+  background: transparent;
+  padding: 0;
+}
+
+/* Page header composed from a text block and native action buttons. */
+[class*="st-key-page-head"] > [data-testid="stVerticalBlock"] {
+  gap: var(--s2);
+}
+
+[data-testid="stMarkdownContainer"] .page-head h1 {
+  margin: 0;
+}
+
+[data-testid="stMarkdownContainer"] .page-head p {
+  color: var(--muted);
+  max-width: 68ch;
+  margin-top: var(--s1);
+}
+
+[class*="st-key-page-actions"] {
+  justify-content: flex-end;
+}
+
+[class*="st-key-page-actions"] > [data-testid="stVerticalBlock"] {
+  justify-content: flex-end;
+}
+
+/* Two-column page body used by Overview, Clustering and Visualization. */
+[class*="st-key-body-cols"] > [data-testid="stVerticalBlock"] {
+  gap: var(--s5);
+}
+
+@media (max-width: 1100px) {
+  [data-testid="stMainBlockContainer"] {
+    padding-inline: var(--s5);
+  }
+}
+
+@media (max-width: 860px) {
+  [data-testid="stMainBlockContainer"] {
+    padding: 0 var(--s4) var(--s6);
+  }
+
+  [class*="st-key-page-head"] [data-testid="stHorizontalBlock"] {
+    flex-wrap: wrap;
+    gap: var(--s3);
+  }
+
+  [class*="st-key-page-head"] [data-testid="column"] {
+    width: 100% !important;
+    flex: 1 1 100% !important;
+    min-width: 0;
+  }
+
+  [class*="st-key-page-actions"] > [data-testid="stVerticalBlock"] {
+    justify-content: flex-start;
+  }
+
+  [class*="st-key-panel"] {
+    padding: var(--s4);
+  }
+}

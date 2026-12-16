@@ -1,0 +1,109 @@
+/* Motion: short feedback on interaction, one entrance per page.
+   Only transform and opacity are animated; timings follow the design system
+   (120-180ms feedback, 220-320ms entrances, ease-out). */
+
+@keyframes dc-page-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dc-bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes dc-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dc-drift {
+  from {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate(1.5px, -1.5px) rotate(3deg);
+  }
+}
+
+/* One entrance per page. The page container key changes from
+   ``page-<name>-enter`` to ``page-<name>`` after the first render, so a
+   search, filter or pagination rerun never replays the animation. */
+[class*="st-key-page-"][class*="enter"] {
+  animation: dc-page-rise 280ms var(--ease-out) both;
+}
+
+/* Bars grow once, when their panel first mounts. */
+.bar > i {
+  transform-origin: left center;
+  animation: dc-bar-grow 520ms var(--ease-out) both;
+}
+
+/* Stat strips rise with the panel. */
+.stats-enter {
+  animation: dc-page-rise 320ms var(--ease-out) both;
+}
+
+/* Dialogs fade and scale in. */
+[data-testid="stDialog"] div[role="dialog"] {
+  animation: dc-dialog-in 220ms var(--ease-out) both;
+}
+
+/* Sidebar rows and links already transition background/color; make sure the
+   transform feedback stays short. */
+[data-testid="stPageLink-NavLink"]:active {
+  transform: translateY(1px);
+}
+
+/* Skeleton for real loading only (no fabricated delays). */
+.skeleton {
+  height: 14px;
+  border-radius: var(--r-sm);
+  background: var(--raised);
+  animation: dc-pulse 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes dc-pulse {
+  to {
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .cluster-dots .ring svg {
+    animation: none !important;
+  }
+
+  /* Plotly's frame playback is JavaScript-driven, so CSS animation-duration
+     cannot reduce it. Hide the explicit Play/Pause controls instead; the
+     iteration slider remains available and uses zero-duration transitions. */
+  .js-plotly-plot .updatemenu-container {
+    display: none !important;
+  }
+}
